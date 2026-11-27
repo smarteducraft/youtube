@@ -20,23 +20,29 @@ button{cursor:pointer;border:0;background:none}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #stage{position:fixed;inset:0;background:#000}
 #player,#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#shield{position:absolute;inset:0;z-index:1}
+#shield{position:absolute;left:0;right:0;top:64px;bottom:64px;z-index:1}
 body.idle{cursor:none}
-.tools{position:absolute;top:16px;right:16px;z-index:5;display:flex;gap:8px;transition:opacity .3s}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,24,.55);color:#f3f1ec;backdrop-filter:blur(6px)}
 .round:hover{background:rgba(20,20,24,.8)}
 .round.on{background:var(--accent);color:var(--accent-ink)}
-.bar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#f3f1ec;transition:opacity .3s}
-.bar .now{font-size:15px;font-weight:500;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(720px,calc(100% - 260px));z-index:5;padding:6px 10px 4px;border-radius:14px;background:rgba(16,16,20,.78);backdrop-filter:blur(8px);color:#f3f1ec;transition:opacity .3s}
+.bar .now{font-size:13px;font-weight:500;margin:2px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.bar .row{flex-wrap:nowrap}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.22);margin:0 4px;flex:none}
+.tb.on{background:var(--accent);color:var(--accent-ink)}
+.bar.novideo{width:auto}
+.bar.novideo .pc,.bar.novideo .now{display:none}
+.cc{width:auto;min-width:40px;padding:0 6px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.5px}
+.cc.on{background:rgba(255,255,255,.9);color:#16161a}
 .cbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#f3f1ec}
 .cbtn:hover{background:rgba(255,255,255,.12)}
 .time{font-size:13px;color:#d3d1c7;white-space:nowrap;font-variant-numeric:tabular-nums}
 input[type=range]{accent-color:var(--accent);height:24px}
-#seek{flex:1 1 240px}
-#vol{width:90px}
-body.idle .tools,body.idle .bar,body.idle #toast{opacity:0;pointer-events:none}
-#toast{position:absolute;left:24px;bottom:118px;z-index:4;background:rgba(0,0,0,.65);color:#e6e4dc;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;max-width:70%}
+#seek{flex:1 1 80px;width:80px}
+#vol{width:70px}
+body.idle .bar,body.idle #toast{opacity:0;pointer-events:none}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;z-index:4;background:rgba(0,0,0,.65);color:#e6e4dc;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;max-width:70%}
 #toast.show{opacity:1}
 #empty{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:24px;text-align:center;color:#e6e4dc}
 #empty h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:0 0 10px;font-weight:700}
@@ -111,12 +117,12 @@ textarea{width:100%;min-height:92px;padding:10px 12px;border-radius:10px;border:
 .catrow input{flex:1;min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:15px}
 .keys{font-size:13px;color:var(--muted);line-height:1.9}
 kbd{font:12px/1 inherit;padding:3px 6px;border-radius:5px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-#snack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:40;background:#26262c;color:#f3f1ec;border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
+#snack{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);z-index:40;background:#26262c;color:#f3f1ec;border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
 #snack.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 #snack button{color:#ff9a7a;font-weight:700;min-height:32px;padding:0 6px}
-@media(max-width:600px){.tools{top:10px;right:10px}#vol,.time{display:none}.bar{padding:30px 10px 10px}#toast{bottom:100px;left:12px;max-width:85%}}
-body.pop .tools{right:416px}
-@media(max-width:600px){body.pop .tools{right:10px}}
+@media(max-width:860px){.bar{width:calc(100% - 40px)}#vol{display:none}}
+@media(max-width:600px){.time{display:none}.bar{width:calc(100% - 24px);bottom:10px}.bar .row{flex-wrap:wrap;justify-content:space-between}#seek{order:-1;flex:1 1 100%;width:100%}.bar .row{gap:2px}.cbtn{width:34px;height:36px}#snack{bottom:130px}#toast{bottom:90px;max-width:85%}}
+@media(min-width:861px){body.pop .bar{left:calc((100% - 400px)/2);width:min(720px,calc(100% - 432px))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,23 +132,23 @@ body.pop .tools{right:416px}
   <div id="shield" aria-hidden="true"></div>
   <div id="empty"></div>
   <div id="toast" role="status"></div>
-  <div class="tools" id="tools">
-    <button class="round" id="bList" aria-label="목록 열기 (L)" title="목록 (L)"></button>
-    <button class="round" id="bAdd" aria-label="영상 추가 (A)" title="추가 (A)"></button>
-    <button class="round" id="bSet" aria-label="설정" title="설정"></button>
-  </div>
   <div class="bar" id="bar">
     <div class="now" id="now"></div>
     <div class="row">
-      <button class="cbtn" id="cPrev" aria-label="이전 영상"></button>
-      <button class="cbtn" id="cPlay" aria-label="재생"></button>
-      <button class="cbtn" id="cNext" aria-label="다음 영상"></button>
-      <span class="time" id="tCur">0:00</span>
-      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
-      <span class="time" id="tDur">0:00</span>
-      <button class="cbtn" id="cMute" aria-label="음소거"></button>
-      <input type="range" id="vol" min="0" max="100" step="1" aria-label="음량">
-      <button class="cbtn" id="cFull" aria-label="전체 화면 (F)"></button>
+      <button class="cbtn pc" id="cPrev" aria-label="이전 영상"></button>
+      <button class="cbtn pc" id="cPlay" aria-label="재생"></button>
+      <button class="cbtn pc" id="cNext" aria-label="다음 영상"></button>
+      <span class="time pc" id="tCur">0:00</span>
+      <input type="range" class="pc" id="seek" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+      <span class="time pc" id="tDur">0:00</span>
+      <button class="cbtn cc pc" id="cCC" aria-label="자막 켜기" aria-pressed="false">CC</button>
+      <button class="cbtn pc" id="cMute" aria-label="음소거"></button>
+      <input type="range" class="pc" id="vol" min="0" max="100" step="1" aria-label="음량">
+      <button class="cbtn pc" id="cFull" aria-label="전체 화면 (F)"></button>
+      <span class="sep pc" aria-hidden="true"></span>
+      <button class="cbtn tb" id="bList" aria-label="목록 열기 (L)" title="목록 (L)"></button>
+      <button class="cbtn tb" id="bAdd" aria-label="영상 추가 (A)" title="추가 (A)"></button>
+      <button class="cbtn tb" id="bSet" aria-label="설정" title="설정"></button>
     </div>
   </div>
 </div>
@@ -208,7 +214,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 function defaults(){return{videos:[],cats:[
  {id:uid(),name:'수업용',color:PALETTE[0]},{id:uid(),name:'쉬는 시간',color:PALETTE[1]},
  {id:uid(),name:'음악',color:PALETTE[2]},{id:uid(),name:'나중에 볼 영상',color:PALETTE[3]}],
- settings:{autoNext:true,repeat:'off',shuffle:false,theme:'dark',hideSec:3,volume:80,muted:false},view:'all',last:null}}
+ settings:{autoNext:true,repeat:'off',shuffle:false,theme:'dark',hideSec:3,volume:80,muted:false,captions:false},view:'all',last:null}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.videos)&&Array.isArray(d.cats)){const b=defaults();return Object.assign(b,d,{settings:Object.assign(b.settings,d.settings||{})})}}catch(e){}return defaults()}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -232,7 +238,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.f
 let P=null,ready=false,queue=[],qi=-1,cur=null,playing=false,toastShown={},seeking=false;
 window.onYouTubeIframeAPIReady=()=>{
  P=new YT.Player('player',{width:'100%',height:'100%',
-  playerVars:Object.assign({controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},/^https?:$/.test(location.protocol)?{origin:location.origin,widget_referrer:location.href}:{}),
+  playerVars:Object.assign({cc_load_policy:0,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0},/^https?:$/.test(location.protocol)?{origin:location.origin,widget_referrer:location.href}:{}),
   events:{onReady,onStateChange,onError}});
  try{const f=P.getIframe&&P.getIframe();if(f){f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'}}catch(e){}
 };
@@ -249,6 +255,7 @@ function onReady(){
 function onStateChange(e){
  playing=e.data===1;
  if(e.data===1){
+  if(!ccApplied[cur]){ccApplied[cur]=1;applyCaptions()}
   const v=byId(cur);
   if(v){const d=P.getVideoData&&P.getVideoData();if(d&&d.title&&v.title!==d.title&&(!v.title||v.title.startsWith('영상 ('))){v.title=d.title;save();renderList()}}
   if(!toastShown[cur+'s']){toastShown[cur+'s']=1;showNextToast()}
@@ -265,7 +272,7 @@ function onError(e){
 function playId(id,list){
  const v=byId(id);if(!v)return;
  queue=list&&list.length?list.slice():[id];qi=queue.indexOf(id);cur=id;
- delete toastShown[id+'s'];delete toastShown[id+'e'];
+ delete toastShown[id+'s'];delete ccApplied[id];delete toastShown[id+'e'];
  if(ready){P.loadVideoById(v.vid)}else{snack('플레이어를 준비하고 있어요. 잠시 후 다시 눌러 주세요.')}
  S.last={id,queue};save();renderAll();
 }
@@ -299,6 +306,8 @@ function togglePlay(){
  if(!ready||!cur){const ids=viewIds();if(ids.length)playId(ids[0],ids);return}
  const st=P.getPlayerState();if(st===1)P.pauseVideo();else P.playVideo();
 }
+const ccApplied={};
+function applyCaptions(){if(!ready)return;try{if(S.settings.captions){P.loadModule('captions');P.loadModule('cc')}else{P.unloadModule('captions');P.unloadModule('cc')}}catch(e){}renderControls()}
 function applyVolume(){if(!ready)return;P.setVolume(S.settings.volume);S.settings.muted?P.mute():P.unMute();renderControls()}
 function upcoming(){const i=nextIndex(1);return i>=0&&queue[i]!==cur?byId(queue[i]):null}
 let toastT;
@@ -456,6 +465,7 @@ function renderSettings(){
  <div class="sect" style="margin-top:0">재생</div>
  ${sw('autoNext','끝나면 다음 영상 자동 재생')}
  ${sw('shuffle','셔플')}
+ ${sw('captions','자막 표시 (CC)')}
  <div class="opt"><span>반복</span>${seg('repeat',[['off','끄기'],['one','한 곡'],['all','목록 전체']])}</div>
  <div class="sect">화면</div>
  <div class="opt"><span>테마</span>${seg('theme',[['dark','다크'],['light','라이트']])}</div>
@@ -471,11 +481,11 @@ function renderSettings(){
  <div class="row" style="gap:8px"><button class="btn sm" id="exp">내보내기</button><label class="btn sm" for="impFile" style="cursor:pointer">불러오기</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
  <div class="err" id="impErr"></div>
  <div class="sect">단축키</div>
- <div class="keys"><kbd>Space</kbd> 재생·정지 &nbsp; <kbd>←</kbd><kbd>→</kbd> 이전·다음 영상<br><kbd>L</kbd> 목록 &nbsp; <kbd>A</kbd> 추가 &nbsp; <kbd>F</kbd> 전체 화면 &nbsp; <kbd>M</kbd> 음소거 &nbsp; <kbd>Esc</kbd> 닫기</div>`;
+ <div class="keys"><kbd>Space</kbd> 재생·정지 &nbsp; <kbd>←</kbd><kbd>→</kbd> 이전·다음 영상<br><kbd>L</kbd> 목록 &nbsp; <kbd>A</kbd> 추가 &nbsp; <kbd>F</kbd> 전체 화면 &nbsp; <kbd>M</kbd> 음소거 &nbsp; <kbd>C</kbd> 자막 &nbsp; <kbd>Esc</kbd> 닫기</div>`;
 }
 const SB=$('#setBody');
 SB.addEventListener('click',e=>{
- const s=e.target.closest('[data-sw]');if(s){const k=s.dataset.sw;S.settings[k]=!S.settings[k];save();renderSettings();return}
+ const s=e.target.closest('[data-sw]');if(s){const k=s.dataset.sw;S.settings[k]=!S.settings[k];save();renderSettings();if(k==='captions')applyCaptions();return}
  const g=e.target.closest('[data-seg]');if(g){S.settings[g.dataset.seg]=g.dataset.v;save();applyTheme();renderSettings();return}
  const row=e.target.closest('.catrow');
  if(row&&e.target.closest('[data-color]')){const c=catById(row.dataset.cid);c.color=PALETTE[(PALETTE.indexOf(c.color)+1)%PALETTE.length];save();renderSettings();renderList();return}
@@ -518,10 +528,12 @@ function renderControls(){
  $('#cPlay').innerHTML=ic(playing?'pause':'play');$('#cPlay').setAttribute('aria-label',playing?'일시 정지':'재생');
  $('#cMute').innerHTML=ic(S.settings.muted||S.settings.volume==0?'mute':'vol');
  $('#vol').value=S.settings.volume;
+ const cc=$('#cCC');cc.classList.toggle('on',!!S.settings.captions);cc.setAttribute('aria-pressed',!!S.settings.captions);cc.setAttribute('aria-label',S.settings.captions?'자막 끄기':'자막 켜기');
  const v=byId(cur);$('#now').textContent=v?(v.title||'영상 ('+v.vid+')'):'';
- $('#bar').style.display=v?'':'none';
+ $('#bar').classList.toggle('novideo',!v);
 }
 $('#cPlay').onclick=togglePlay;$('#cPrev').onclick=prev;$('#cNext').onclick=()=>next(false);
+$('#cCC').onclick=()=>{S.settings.captions=!S.settings.captions;save();applyCaptions();snack(S.settings.captions?'자막을 켰어요. (자막이 있는 영상만 표시돼요)':'자막을 껐어요.')};
 $('#cMute').onclick=()=>{S.settings.muted=!S.settings.muted;save();applyVolume()};
 $('#vol').addEventListener('input',e=>{S.settings.volume=+e.target.value;S.settings.muted=false;save();applyVolume()});
 $('#seek').addEventListener('input',()=>{seeking=true});
@@ -545,6 +557,7 @@ document.addEventListener('keydown',e=>{
  else if(k==='a'||k==='A'||k==='ㅁ')$('#bAdd').click();
  else if(k==='f'||k==='F'||k==='ㄹ')toggleFull();
  else if(k==='m'||k==='M'||k==='ㅡ')$('#cMute').click();
+ else if(k==='c'||k==='C'||k==='ㅊ')$('#cCC').click();
  else if(k==='Escape')closeAll();
 });
 
