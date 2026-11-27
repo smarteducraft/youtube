@@ -25,13 +25,15 @@ body.idle{cursor:none}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,24,.55);color:#f3f1ec;backdrop-filter:blur(6px)}
 .round:hover{background:rgba(20,20,24,.8)}
 .round.on{background:var(--accent);color:var(--accent-ink)}
-.bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(720px,calc(100% - 260px));z-index:5;padding:6px 10px 4px;border-radius:14px;background:rgba(16,16,20,.78);backdrop-filter:blur(8px);color:#f3f1ec;transition:opacity .3s}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;gap:8px;width:min(720px,calc(100% - 400px));transition:opacity .3s}
+.tbox{display:flex;gap:2px;padding:5px;border-radius:14px;background:rgba(16,16,20,.78);backdrop-filter:blur(8px);flex:none;margin-left:auto}
+.bar{position:static;flex:1 1 auto;padding:6px 10px 4px;border-radius:14px;background:rgba(16,16,20,.78);backdrop-filter:blur(8px);color:#f3f1ec;transition:opacity .3s}
 .bar .now{font-size:13px;font-weight:500;margin:2px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .bar .row{flex-wrap:nowrap}
 .sep{width:1px;height:24px;background:rgba(255,255,255,.22);margin:0 4px;flex:none}
 .tb.on{background:var(--accent);color:var(--accent-ink)}
-.bar.novideo{width:auto}
+.bar.novideo{display:none}
 .bar.novideo .pc,.bar.novideo .now{display:none}
 .cc{width:auto;min-width:40px;padding:0 6px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.5px}
 .cc.on{background:rgba(255,255,255,.9);color:#16161a}
@@ -41,7 +43,7 @@ body.idle{cursor:none}
 input[type=range]{accent-color:var(--accent);height:24px}
 #seek{flex:1 1 80px;width:80px}
 #vol{width:70px}
-body.idle .bar,body.idle #toast{opacity:0;pointer-events:none}
+body.idle .dock,body.idle #toast{opacity:0;pointer-events:none}
 #toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;z-index:4;background:rgba(0,0,0,.65);color:#e6e4dc;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;max-width:70%}
 #toast.show{opacity:1}
 #empty{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:24px;text-align:center;color:#e6e4dc}
@@ -120,9 +122,9 @@ kbd{font:12px/1 inherit;padding:3px 6px;border-radius:5px;background:var(--panel
 #snack{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);z-index:40;background:#26262c;color:#f3f1ec;border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
 #snack.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 #snack button{color:#ff9a7a;font-weight:700;min-height:32px;padding:0 6px}
-@media(max-width:860px){.bar{width:calc(100% - 40px)}#vol{display:none}}
-@media(max-width:600px){.time{display:none}.bar{width:calc(100% - 24px);bottom:10px}.bar .row{flex-wrap:wrap;justify-content:space-between}#seek{order:-1;flex:1 1 100%;width:100%}.bar .row{gap:2px}.cbtn{width:34px;height:36px}#snack{bottom:130px}#toast{bottom:90px;max-width:85%}}
-@media(min-width:861px){body.pop .bar{left:calc((100% - 400px)/2);width:min(720px,calc(100% - 432px))}}
+@media(max-width:860px){.dock{width:calc(100% - 240px)}#vol,.time{display:none}}
+@media(max-width:600px){.dock{width:calc(100% - 20px);bottom:10px;flex-direction:column;align-items:flex-end;gap:6px}.bar{width:100%}.bar .row{flex-wrap:wrap;justify-content:space-between}#seek{order:-1;flex:1 1 100%;width:100%}.bar .row{gap:2px}.cbtn{width:34px;height:36px}#snack{bottom:130px}#toast{bottom:90px;max-width:85%}}
+@media(min-width:861px){body.pop .dock{left:calc((100% - 400px)/2);width:min(720px,calc(100% - 520px))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -132,6 +134,7 @@ kbd{font:12px/1 inherit;padding:3px 6px;border-radius:5px;background:var(--panel
   <div id="shield" aria-hidden="true"></div>
   <div id="empty"></div>
   <div id="toast" role="status"></div>
+  <div class="dock" id="dock">
   <div class="bar" id="bar">
     <div class="now" id="now"></div>
     <div class="row">
@@ -145,11 +148,13 @@ kbd{font:12px/1 inherit;padding:3px 6px;border-radius:5px;background:var(--panel
       <button class="cbtn pc" id="cMute" aria-label="음소거"></button>
       <input type="range" class="pc" id="vol" min="0" max="100" step="1" aria-label="음량">
       <button class="cbtn pc" id="cFull" aria-label="전체 화면 (F)"></button>
-      <span class="sep pc" aria-hidden="true"></span>
-      <button class="cbtn tb" id="bList" aria-label="목록 열기 (L)" title="목록 (L)"></button>
-      <button class="cbtn tb" id="bAdd" aria-label="영상 추가 (A)" title="추가 (A)"></button>
-      <button class="cbtn tb" id="bSet" aria-label="설정" title="설정"></button>
     </div>
+  </div>
+  <div class="tbox">
+    <button class="cbtn tb" id="bList" aria-label="목록 열기 (L)" title="목록 (L)"></button>
+    <button class="cbtn tb" id="bAdd" aria-label="영상 추가 (A)" title="추가 (A)"></button>
+    <button class="cbtn tb" id="bSet" aria-label="설정" title="설정"></button>
+  </div>
   </div>
 </div>
 
@@ -481,7 +486,8 @@ function renderSettings(){
  <div class="row" style="gap:8px"><button class="btn sm" id="exp">내보내기</button><label class="btn sm" for="impFile" style="cursor:pointer">불러오기</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
  <div class="err" id="impErr"></div>
  <div class="sect">단축키</div>
- <div class="keys"><kbd>Space</kbd> 재생·정지 &nbsp; <kbd>←</kbd><kbd>→</kbd> 이전·다음 영상<br><kbd>L</kbd> 목록 &nbsp; <kbd>A</kbd> 추가 &nbsp; <kbd>F</kbd> 전체 화면 &nbsp; <kbd>M</kbd> 음소거 &nbsp; <kbd>C</kbd> 자막 &nbsp; <kbd>Esc</kbd> 닫기</div>`;
+ <div class="keys"><kbd>Space</kbd> 재생·정지 &nbsp; <kbd>←</kbd><kbd>→</kbd> 이전·다음 영상<br><kbd>L</kbd> 목록 &nbsp; <kbd>A</kbd> 추가 &nbsp; <kbd>F</kbd> 전체 화면 &nbsp; <kbd>M</kbd> 음소거 &nbsp; <kbd>C</kbd> 자막 &nbsp; <kbd>Esc</kbd> 닫기</div>
+ <p class="keys" style="margin-top:16px">버전 2026.11.27-5</p>`;
 }
 const SB=$('#setBody');
 SB.addEventListener('click',e=>{
